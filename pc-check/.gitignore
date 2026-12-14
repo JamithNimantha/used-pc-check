@@ -1,0 +1,5 @@
+# generated reports contain serial numbers and MAC addresses
+pccheck-*.txt
+pccheck-*.html
+PC-Report-*.txt
+PC-Report-*.html
