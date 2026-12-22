@@ -23,7 +23,8 @@ Without internet the script still runs; it just skips the optional tools and say
 **macOS:** `bash pccheck.sh --quick` (add `sudo` for the cached-read test; it offers to `brew install` smartmontools, stress-ng and memtester).
 
 **Windows:** start PowerShell as Administrator: `powershell -ExecutionPolicy Bypass -File .\Check-UsedPC.ps1 -StressMinutes 10`
-Optional: `-ExpectCpu 'i7-1165G7'` (warn if the ad's CPU is wrong), `-MinRamGB 16`, `-SkipStress`, `-SkipSpeedTest`, `-OutDir <folder>`.
+The full run takes about 25 minutes. It adds a RAM pattern test, SMART self-tests, a read-only bad-sector sample, CPU turbo and calculation checks, device/port status, router ping, clock/CMOS-battery clues, a component health table and performance tips.
+Optional: `-FullSurfaceScan` (reads every sector, about 3 h for a 1 TB laptop HDD), `-RamMinutes N`, `-SurfaceMinutes N`, `-PortsTested 'all USB, HDMI'`, `-SkipRamTest`, `-SkipSurfaceScan`, `-ExpectCpu 'i7-1165G7'` (warn if the ad's CPU is wrong), `-MinRamGB 16`, `-SkipStress`, `-SkipSpeedTest`, `-OutDir <folder>`.
 
 Tell the seller what it does first: read-only except one temporary test file per drive (deleted) and a few minutes of CPU load. Nothing leaves the machine and no product keys are read.
 
@@ -76,7 +77,7 @@ A 0-5 bar per role: Proxmox/VM host, backup server, NAS, Docker/home services, m
 
 ## Testing status (honest)
 - `pccheck.sh`: **run for real on macOS** (bash 3.2, Apple silicon). **Linux paths were run in an Ubuntu 24.04 container (aarch64)** with a fake `smartctl` to check SMART parsing, redaction and fallbacks. **Not yet run on real x86 Linux hardware**: dmidecode parsing, hwmon temperatures, raw-disk `dd iflag=direct`, `drop_caches` read test, Wi-Fi/Bluetooth scans, battery and `--interactive` are untested.
-- `Check-UsedPC.ps1`: **not run on Windows yet.** It parses cleanly under PowerShell 7 (Linux container) and its suitability block was run with synthetic specs (same scores as the bash version), but the CIM/BIOS/TPM/BitLocker inventory calls have never touched real Windows.
+- `Check-UsedPC.ps1`: the first version **ran on real Windows 10** (HJS OPS mini PC, 2026-12-21) and exposed two bugs, now fixed: the disk speed test failed, and the HTML report was empty. The extended version, including the raw disk scan, then **ran on the same PC** (2026-12-21). Two misleading results were corrected afterwards and that correction has not been re-run on Windows: a hard disk scan faster than 200 MB/s is no longer reported as a clean surface (SMR drives can answer for trimmed areas without reading them), and a freshly synced clock no longer marks the CMOS battery as good. Clicking inside the console window can pause a run (title starts with "Select"); press Esc.
 - Run both once on a machine you own before relying on them at a meetup.
 
 ## Notes
