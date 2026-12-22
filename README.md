@@ -14,6 +14,8 @@ Related:
 - `docs/hardware.md` is the inventory. Add anything you buy there and note it in `docs/changelog.md`.
 
 ## Run it straight from GitHub (no clone)
+**Not technical?** For Windows, follow [pc-check/HOW-TO-RUN-WINDOWS.md](pc-check/HOW-TO-RUN-WINDOWS.md): download, double-click, read the verdict.
+
 Read the script before running it: `https://github.com/JamithNimantha/used-pc-check/blob/main/pc-check/pccheck.sh`
 
 **Ubuntu live USB / Linux** (connect to the internet first):
