@@ -7,6 +7,13 @@ if not exist "%~dp0Check-UsedPC.ps1" (
   pause
   exit /b 1
 )
+findstr /c:"FullSurfaceScan" "%~dp0Check-UsedPC.ps1" >nul
+if errorlevel 1 (
+  echo This Check-UsedPC.ps1 is an old version. Download the ZIP again from
+  echo https://github.com/JamithNimantha/used-pc-check and use the files from the same pc-check folder.
+  pause
+  exit /b 1
+)
 net session >nul 2>&1
 if errorlevel 1 (
   echo Asking Windows for administrator permission. Click Yes.
@@ -18,7 +25,7 @@ echo Do not click inside this window and do not use the PC until it says FINISHE
 echo.
 rem Everything shown in this window is also saved to PC-Log-<name>-<date>.txt, written as it goes,
 rem so even a run that stalls or is closed early leaves a log to send to someone.
-powershell -NoProfile -ExecutionPolicy Bypass -Command "$d='%~dp0'; $log=Join-Path $d ('PC-Log-'+$env:COMPUTERNAME+'-'+(Get-Date -Format yyyyMMdd-HHmm)+'.txt'); Start-Transcript -LiteralPath $log | Out-Null; try { & (Join-Path $d 'Check-UsedPC.ps1') -OutDir $d } finally { Stop-Transcript | Out-Null; Write-Host ('Log saved: '+$log) }"
+powershell -NoProfile -ExecutionPolicy Bypass -Command "$d='%~dp0'; $log=Join-Path $d ('PC-Log-'+$env:COMPUTERNAME+'-'+(Get-Date -Format yyyyMMdd-HHmm)+'.txt'); Start-Transcript -LiteralPath $log | Out-Null; try { & (Join-Path $d 'Check-UsedPC.ps1') -OutDir $d } catch { Write-Host ('THE CHECK STOPPED WITH AN ERROR: '+($_ | Out-String)) -ForegroundColor Red } finally { Stop-Transcript | Out-Null; Write-Host ('Log saved: '+$log) }"
 echo.
 echo FINISHED. The report and the log (PC-Log-...txt) are in this folder: %~dp0
 powershell -NoProfile -Command "Get-ChildItem -LiteralPath '%~dp0' -Filter 'PC-Report-*.html' | Sort-Object LastWriteTime | Select-Object -Last 1 | Invoke-Item"

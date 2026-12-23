@@ -49,6 +49,7 @@ No USB stick? You can do these steps on the PC you are checking instead, if it h
 | What you see | What to do |
 |---|---|
 | "Check-UsedPC.ps1 is missing" | You opened it from inside the ZIP. Do **Extract All** first, then run it from the extracted folder |
+| "This Check-UsedPC.ps1 is an old version" | Old files from an earlier download are mixed in. Download the ZIP again, extract it to a new folder and run `Run-Check.bat` from that `pc-check` folder |
 | Nothing happens after clicking **Yes** | Your account isn't an administrator. Ask the owner to log in with theirs, or type their admin password when asked |
 | Red text in the black window | The check usually carries on; the report lists what it couldn't do, and the red text is saved in the `PC-Log-....txt` file |
 | It seems stuck for more than an hour | Press **Esc** once in case it was paused by a click. If nothing changes, close the window and send the `PC-Log-....txt` file: it shows where it stopped |
