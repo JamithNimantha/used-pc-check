@@ -22,7 +22,7 @@ Without internet the script still runs; it just skips the optional tools and say
 
 **macOS:** `bash pccheck.sh --quick` (add `sudo` for the cached-read test; it offers to `brew install` smartmontools, stress-ng and memtester).
 
-**Windows, easiest:** double-click `Run-Check.bat` (step-by-step guide for non-technical users: [HOW-TO-RUN-WINDOWS.md](HOW-TO-RUN-WINDOWS.md)).
+**Windows, easiest:** double-click `Run-Check.bat` It also saves everything shown in its window to `PC-Log-<name>-<date>.txt`, written as it goes (step-by-step guide for non-technical users: [HOW-TO-RUN-WINDOWS.md](HOW-TO-RUN-WINDOWS.md)).
 
 **Windows, by hand:** start PowerShell as Administrator: `powershell -ExecutionPolicy Bypass -File .\Check-UsedPC.ps1 -StressMinutes 10`
 The full run takes about 25 minutes. It adds a RAM pattern test, SMART self-tests, a read-only bad-sector sample, CPU turbo and calculation checks, device/port status, router ping, clock/CMOS-battery clues, a component health table and performance tips.

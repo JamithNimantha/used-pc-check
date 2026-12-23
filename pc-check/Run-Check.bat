@@ -16,9 +16,11 @@ if errorlevel 1 (
 echo Checking this PC. It takes about 20-30 minutes.
 echo Do not click inside this window and do not use the PC until it says FINISHED.
 echo.
-powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0Check-UsedPC.ps1" -OutDir "%~dp0."
+rem Everything shown in this window is also saved to PC-Log-<name>-<date>.txt, written as it goes,
+rem so even a run that stalls or is closed early leaves a log to send to someone.
+powershell -NoProfile -ExecutionPolicy Bypass -Command "$d='%~dp0'; $log=Join-Path $d ('PC-Log-'+$env:COMPUTERNAME+'-'+(Get-Date -Format yyyyMMdd-HHmm)+'.txt'); Start-Transcript -LiteralPath $log | Out-Null; try { & (Join-Path $d 'Check-UsedPC.ps1') -OutDir $d } finally { Stop-Transcript | Out-Null; Write-Host ('Log saved: '+$log) }"
 echo.
-echo FINISHED. The report is in this folder: %~dp0
+echo FINISHED. The report and the log (PC-Log-...txt) are in this folder: %~dp0
 powershell -NoProfile -Command "Get-ChildItem -LiteralPath '%~dp0' -Filter 'PC-Report-*.html' | Sort-Object LastWriteTime | Select-Object -Last 1 | Invoke-Item"
 echo The report should now be open in your web browser.
 pause

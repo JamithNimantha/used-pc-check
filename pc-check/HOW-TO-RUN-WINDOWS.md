@@ -31,7 +31,10 @@ No USB stick? You can do these steps on the PC you are checking instead, if it h
    - Don't click inside the black window. That pauses the check. If the window title starts with **"Select"**, press **Esc** to continue.
    - It may look stuck for a few minutes, and the fan may get loud. That's normal.
    - Don't let a laptop close or sleep.
-6. When it finishes, the report opens in the web browser, and both report files are saved on the USB stick in the `pc-check` folder (`PC-Report-....html` and `.txt`).
+6. When it finishes, the report opens in the web browser. Three files are saved on the USB stick in the `pc-check` folder:
+   - `PC-Report-....html`: the report, easy to read in a browser
+   - `PC-Report-....txt`: the same report as plain text
+   - `PC-Log-....txt`: everything the black window showed, including any errors. It is saved as the check runs, so it exists even if the check gets stuck or you close the window early.
 7. Press any key to close the black window.
 
 ## Reading the report
@@ -39,7 +42,7 @@ No USB stick? You can do these steps on the PC you are checking instead, if it h
 - The **verdict** is at the top. Below it, **Component health** shows each part as Good, Check or Bad, with one line of explanation.
 - **Not tested** just means that part couldn't be measured on this PC; it is not a fault.
 - Some things software can't see. Check them by hand: screen, keyboard, touchpad, speakers, webcam, every USB port, charger, hinges, fan noise, and whether the BIOS asks for a password (press F2 or Del while it starts).
-- Not sure what something means? Send the `.txt` report to someone who knows computers. It contains serial numbers, so don't post it publicly.
+- Not sure what something means? Send the `PC-Report-....txt` and `PC-Log-....txt` files to someone who knows computers. They contain serial numbers and the PC's name, so don't post them publicly.
 
 ## Problems
 
@@ -47,6 +50,7 @@ No USB stick? You can do these steps on the PC you are checking instead, if it h
 |---|---|
 | "Check-UsedPC.ps1 is missing" | You opened it from inside the ZIP. Do **Extract All** first, then run it from the extracted folder |
 | Nothing happens after clicking **Yes** | Your account isn't an administrator. Ask the owner to log in with theirs, or type their admin password when asked |
-| Red text in the black window | Take a photo of it. The check usually carries on; the report lists what it couldn't do |
+| Red text in the black window | The check usually carries on; the report lists what it couldn't do, and the red text is saved in the `PC-Log-....txt` file |
+| It seems stuck for more than an hour | Press **Esc** once in case it was paused by a click. If nothing changes, close the window and send the `PC-Log-....txt` file: it shows where it stopped |
 | No report appeared | Look in the `pc-check` folder for files starting with `PC-Report-` |
 | A Mac, or a PC without Windows | Use `pccheck.sh` instead; see [README.md](README.md) |
