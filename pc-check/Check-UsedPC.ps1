@@ -19,7 +19,11 @@
 .PARAMETER SurfaceMinutes Read-only bad-sector sample per disk (default 4). -SkipSurfaceScan skips it.
 .PARAMETER FullSurfaceScan Read every sector of every internal disk instead (read-only; about 3 hours for a 1 TB laptop HDD).
 .PARAMETER PortsTested    Note which ports you tried by hand, e.g. 'all USB, HDMI, LAN'. Goes in the report.
-.PARAMETER OutDir         Where to save the report (default: next to the script, i.e. your USB stick).
+.PARAMETER OutDir         Where to save the report (default: next to the script, i.e. your USB stick;
+                          the Desktop if that is a Windows system folder such as C:\Windows\System32,
+                          which is where an administrator PowerShell window starts).
+.PARAMETER NoOpen         Don't open the HTML report in the browser at the end.
+.PARAMETER NoLog          Don't save the window output to PC-Log-<name>-<date>.txt (Run-Check.bat keeps its own).
 
 .EXAMPLE
   Right-click PowerShell -> Run as administrator, then:
@@ -38,12 +42,30 @@ param(
     [switch]$SkipSurfaceScan,
     [switch]$FullSurfaceScan,
     [string]$PortsTested,
-    [string]$OutDir
+    [string]$OutDir,
+    [switch]$NoOpen,
+    [switch]$NoLog
 )
 
 $ErrorActionPreference = 'Continue'
 if (-not $OutDir) {
     if ($PSScriptRoot) { $OutDir = $PSScriptRoot } else { $OutDir = (Get-Location).Path }
+    # An admin PowerShell starts in C:\Windows\System32: a report saved there is never found. Use the Desktop.
+    $winDir = $env:windir.TrimEnd('\')
+    if ($OutDir -like "$winDir*") { $OutDir = [Environment]::GetFolderPath('Desktop') }
+}
+try {
+    $probe = Join-Path $OutDir ('.pccheck-write-test-' + [guid]::NewGuid().ToString('N'))
+    [IO.File]::WriteAllText($probe, 'x'); Remove-Item -LiteralPath $probe -Force
+} catch {
+    $OutDir = [Environment]::GetFolderPath('Desktop')
+    if (-not $OutDir -or -not (Test-Path -LiteralPath $OutDir)) { $OutDir = $env:USERPROFILE }
+}
+Write-Host "The report will be saved in: $OutDir" -ForegroundColor Cyan
+$pcLog = $null
+if (-not $NoLog) {
+    $pcLog = Join-Path $OutDir ('PC-Log-' + $env:COMPUTERNAME + '-' + (Get-Date -Format 'yyyyMMdd-HHmm') + '.txt')
+    try { Start-Transcript -LiteralPath $pcLog | Out-Null } catch { $pcLog = $null }
 }
 
 $isAdmin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
@@ -1022,3 +1044,9 @@ $html.ToString() | Out-File -FilePath ($base + '.html') -Encoding utf8
 $vcol = if ($verdict -eq 'GO') { 'Green' } elseif ($verdict -eq 'CAUTION') { 'Yellow' } else { 'Red' }
 Write-Host "`nVERDICT: $verdict  ($fails fail, $warns warn)" -ForegroundColor $vcol
 Write-Host "Report saved:`n  $base.txt`n  $base.html"
+if ($pcLog) { Write-Host "Log saved:`n  $pcLog"; try { Stop-Transcript | Out-Null } catch {} }
+if (-not $NoOpen) {
+    try { Invoke-Item -LiteralPath ($base + '.html'); Write-Host 'The report is now open in your web browser.' -ForegroundColor Green }
+    catch { Write-Host "Open this file to see the report: $base.html" -ForegroundColor Yellow }
+}
+Write-Host "`nFINISHED." -ForegroundColor Green

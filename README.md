@@ -14,7 +14,7 @@ Related:
 - `docs/hardware.md` is the inventory. Add anything you buy there and note it in `docs/changelog.md`.
 
 ## Run it straight from GitHub (no clone)
-**Not technical?** For Windows, follow [pc-check/HOW-TO-RUN-WINDOWS.md](pc-check/HOW-TO-RUN-WINDOWS.md): download, double-click, read the verdict.
+**Not technical?** For Windows, follow [pc-check/HOW-TO-RUN-WINDOWS.md](pc-check/HOW-TO-RUN-WINDOWS.md) (සිංහලෙන්: [HOW-TO-RUN-WINDOWS-SI.md](pc-check/HOW-TO-RUN-WINDOWS-SI.md)): download, double-click, read the verdict.
 
 Read the script before running it: `https://github.com/JamithNimantha/used-pc-check/blob/main/pc-check/pccheck.sh`
 
@@ -26,8 +26,9 @@ curl -fsSL https://raw.githubusercontent.com/JamithNimantha/used-pc-check/main/p
 ```bash
 curl -fsSL https://raw.githubusercontent.com/JamithNimantha/used-pc-check/main/pc-check/pccheck.sh -o pccheck.sh && bash pccheck.sh --quick
 ```
-**Windows** (PowerShell, run as administrator for full details):
+**Windows** (Start → type `powershell` → right-click **Windows PowerShell** → **Run as administrator**; not Command Prompt). Paste this as one line:
 ```powershell
-irm https://raw.githubusercontent.com/JamithNimantha/used-pc-check/main/pc-check/Check-UsedPC.ps1 -OutFile Check-UsedPC.ps1; powershell -ExecutionPolicy Bypass -File .\Check-UsedPC.ps1
+cd ([Environment]::GetFolderPath('Desktop')); [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor 3072; irm https://raw.githubusercontent.com/JamithNimantha/used-pc-check/main/pc-check/Check-UsedPC.ps1 -OutFile Check-UsedPC.ps1; powershell -ExecutionPolicy Bypass -File .\Check-UsedPC.ps1
 ```
-Reports are saved next to the script (or in your home folder). Use `--redact` on Linux/macOS before sharing one: it contains serial numbers.
+It downloads to the Desktop, saves the report and a log (`PC-Log-…txt`) there and opens the report in the browser when it finishes (20–30 min). Step by step, also in Sinhala: [HOW-TO-RUN-WINDOWS.md](pc-check/HOW-TO-RUN-WINDOWS.md) · [සිංහල](pc-check/HOW-TO-RUN-WINDOWS-SI.md).
+Reports are saved next to the script; if that is a Windows system folder (an admin PowerShell starts in `C:\Windows\System32`), on the Desktop instead. Use `--redact` on Linux/macOS before sharing one: it contains serial numbers.

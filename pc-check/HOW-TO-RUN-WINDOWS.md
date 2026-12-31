@@ -1,5 +1,7 @@
 # How to check a used Windows PC (no technical knowledge needed)
 
+සිංහලෙන්: [HOW-TO-RUN-WINDOWS-SI.md](HOW-TO-RUN-WINDOWS-SI.md)
+
 This checks a Windows PC or laptop for hidden problems: a failing hard disk, bad memory, overheating, a slow or wrong processor, missing parts and past crashes. At the end you get a report with a simple verdict:
 
 | Verdict | Meaning |
@@ -9,6 +11,18 @@ This checks a Windows PC or laptop for hidden problems: a failing hard disk, bad
 | **NO-GO** (red) | A real problem was found: don't buy it, or ask for a much lower price |
 
 It takes **about 20-30 minutes**. It doesn't change, upload or delete anything on the PC (it writes one temporary test file and removes it). If it isn't your PC yet, tell the seller what it does and ask first.
+
+## Quickest way (the PC has internet)
+
+1. Plug it into its charger and connect it to the internet.
+2. Press **Start**, type `powershell`, right-click **Windows PowerShell** → **Run as administrator** → **Yes**. The window title must say **Administrator: Windows PowerShell** (not Command Prompt).
+3. Copy this whole line, right-click inside the window to paste it, press **Enter**:
+   ```powershell
+   cd ([Environment]::GetFolderPath('Desktop')); [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor 3072; irm https://raw.githubusercontent.com/JamithNimantha/used-pc-check/main/pc-check/Check-UsedPC.ps1 -OutFile Check-UsedPC.ps1; powershell -ExecutionPolicy Bypass -File .\Check-UsedPC.ps1
+   ```
+4. Leave the PC alone for 20–30 minutes (don't click inside the window). At **FINISHED** the report opens in the browser; it and `PC-Log-....txt` are on the **Desktop**.
+
+No internet, or prefer double-clicking? Use the USB-stick way below.
 
 ## Before you go (at home)
 
@@ -53,5 +67,7 @@ No USB stick? You can do these steps on the PC you are checking instead, if it h
 | Nothing happens after clicking **Yes** | Your account isn't an administrator. Ask the owner to log in with theirs, or type their admin password when asked |
 | Red text in the black window | The check usually carries on; the report lists what it couldn't do, and the red text is saved in the `PC-Log-....txt` file |
 | It seems stuck for more than an hour | Press **Esc** once in case it was paused by a click. If nothing changes, close the window and send the `PC-Log-....txt` file: it shows where it stopped |
-| No report appeared | Look in the `pc-check` folder for files starting with `PC-Report-` |
+| No report appeared | Look in the `pc-check` folder (USB way) or on the **Desktop** (PowerShell way) for files starting with `PC-Report-`. The last lines of the window show the exact path under `Report saved:`. Runs with an older script from an admin PowerShell saved it in `C:\Windows\System32` |
+| `'irm' is not recognized` | That is Command Prompt. Open **Windows PowerShell** as administrator instead |
+| `Could not create SSL/TLS secure channel` | Paste the whole line again (it turns on TLS 1.2), or use the USB way |
 | A Mac, or a PC without Windows | Use `pccheck.sh` instead; see [README.md](README.md) |
